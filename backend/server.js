@@ -1,0 +1,27 @@
+require('dotenv').config();
+const express = require('express');
+const cors = require('cors');
+const connectDB = require('./config/db');
+const aiRoutes = require('./routes/aiRoutes');
+
+const app = express();
+
+app.use(cors());
+app.use(express.json());
+
+// Database
+connectDB();
+
+// API Gateway
+app.use('/api/ai', aiRoutes);
+
+app.get('/', (req, res) => {
+  res.send('🚀 Estazolam AI Backend System is ready!');
+});
+
+const PORT = process.env.PORT || 5000;
+app.listen(PORT, () => {
+  console.log(`\n========================================`);
+  console.log(`🚀 Estazolam AI Server running on port ${PORT}`);
+  console.log(`========================================\n`);
+});
