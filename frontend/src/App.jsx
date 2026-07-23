@@ -11,8 +11,8 @@ const API_URL = 'http://localhost:5000/api/ai';
 
 // Custom SweetAlert Theme
 const glassAlert = Swal.mixin({
-  background: 'rgba(20, 0, 0, 0.8)',
-  color: '#fff',
+  background: 'rgba(255, 255, 255, 0.9)',
+  color: '#0f172a',
   customClass: {
     popup: 'glass-popup',
     confirmButton: 'glass-btn-confirm',
@@ -91,28 +91,36 @@ function App() {
   return (
     <div className="app-container">
       {/* Sidebar */}
-      <div className="sidebar glass-panel">
-        <h2 className="brand-title">ESTAZOLAM AI</h2>
-        <button className="new-chat-btn glass-btn" onClick={startNewChat}>+ แชตใหม่</button>
+      <aside className="sidebar glass-panel">
+        <div className="sidebar-header">
+          <div>
+            <p className="brand-eyebrow">AI Assistant</p>
+            <h2 className="brand-title">ESTAZOLAM AI</h2>
+          </div>
+          <button className="new-chat-btn glass-btn" onClick={startNewChat}>＋ แชตใหม่</button>
+        </div>
         <div className="session-list">
           {sessions.map(s => (
             <div key={s._id} className={`session-item ${s._id === currentSessionId ? 'active' : ''}`} onClick={() => setCurrentSessionId(s._id)}>
-              <span className="session-text">{s.firstMessage?.substring(0, 20)}...</span>
-              <button className="delete-btn" onClick={(e) => { e.stopPropagation(); deleteSession(s._id); }}>✕</button>
+              <span className="session-text">{s.firstMessage?.substring(0, 24)}{s.firstMessage?.length > 24 ? '…' : ''}</span>
+              <button className="delete-btn" onClick={(e) => { e.stopPropagation(); deleteSession(s._id); }} aria-label="ลบแชต">✕</button>
             </div>
           ))}
         </div>
-      </div>
+      </aside>
 
       {/* Main Chat Area */}
-      <div className="main-chat">
-        <div className="top-bar glass-panel">
-          <span className="session-badge">Session: {currentSessionId.slice(-6)}</span>
+      <main className="main-chat">
+        <header className="top-bar glass-panel">
+          <div>
+            <p className="session-label">ช่วงแชตปัจจุบัน</p>
+            <span className="session-badge">Session: {currentSessionId.slice(-6)}</span>
+          </div>
           <select className="provider-select glass-select" value={provider} onChange={(e) => setProvider(e.target.value)}>
-            <option value="groq">⚡ Groq (Llama 3.1)</option>
-            <option value="gemini">✨ Gemini 3.6</option>
+            <option value="groq">⚡ Groq</option>
+            <option value="gemini">✨ Gemini</option>
           </select>
-        </div>
+        </header>
 
         <div className="chat-box">
           {chatHistory.map((msg, idx) => (
@@ -142,16 +150,24 @@ function App() {
               </div>
             </div>
           ))}
-          {loading && <div className="message-wrapper model"><div className="message-bubble glass-panel model typing">AI กำลังพิมพ์...</div></div>}
+          {loading && (
+            <div className="message-wrapper model">
+              <div className="message-bubble glass-panel model typing">
+                <span className="typing-dot" />
+                <span className="typing-dot" />
+                <span className="typing-dot" />
+              </div>
+            </div>
+          )}
           <div ref={messagesEndRef} />
         </div>
 
         {/* Input Area */}
         <form className="input-area glass-panel" onSubmit={sendMessage}>
-          <input type="text" value={input} onChange={(e) => setInput(e.target.value)} placeholder={`พิมพ์คุยด้วยโมเดล (${provider.toUpperCase()})...`} disabled={loading} />
+          <input type="text" value={input} onChange={(e) => setInput(e.target.value)} placeholder={`พิมพ์ข้อความกับ ${provider.toUpperCase()}...`} disabled={loading} />
           <button type="submit" className="send-btn" disabled={loading}>ส่ง</button>
         </form>
-      </div>
+      </main>
     </div>
   );
 }
