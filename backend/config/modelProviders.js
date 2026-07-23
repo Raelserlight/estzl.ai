@@ -1,8 +1,8 @@
 const getProviderConfig = (provider, env = process.env) => {
   if (provider === 'gemini') {
     return {
-      model: env.GEMINI_MODEL || 'gemini-2.0-flash',
-      displayName: 'Gemini 2.0 Flash',
+      model: env.GEMINI_MODEL || 'gemini-3.6-flash',
+      displayName: 'Gemini 3.6 Flash',
       provider: 'gemini'
     };
   }
