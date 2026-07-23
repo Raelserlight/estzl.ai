@@ -3,16 +3,18 @@ const express = require('express');
 const cors = require('cors');
 const connectDB = require('./config/db');
 const aiRoutes = require('./routes/aiRoutes');
+const authRoutes = require('./routes/authRoutes'); 
 
 const app = express();
 
 app.use(cors());
 app.use(express.json());
 
-// Database
+
 connectDB();
 
-// API Gateway
+
+app.use('/api/auth', authRoutes); 
 app.use('/api/ai', aiRoutes);
 
 app.get('/', (req, res) => {

@@ -392,3 +392,240 @@ body {
     padding: 0.72rem 0.95rem;
   }
 }
+
+/* ==========================================
+   MOBILE FULL RESPONSIVE & DRAWER SIDEBAR
+   ========================================== */
+
+
+.mobile-menu-btn,
+.mobile-close-btn,
+.sidebar-overlay {
+  display: none;
+}
+
+
+.mobile-menu-btn {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  border-radius: 10px;
+  font-size: 1.2rem;
+  padding: 0.3rem 0.6rem;
+  cursor: pointer;
+  color: #1d4ed8;
+}
+
+.mobile-close-btn {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  color: #64748b;
+  cursor: pointer;
+}
+
+/* ==========================================
+   MOBILE DRAWER (เต็มความสูงจอ บนลงล่าง)
+   ========================================== */
+@media (max-width: 768px) {
+  .app-container {
+    padding: 0.5rem;
+    gap: 0.5rem;
+    height: 100svh;
+  }
+
+  .mobile-menu-btn {
+    display: block;
+  }
+
+  
+  .sidebar {
+    position: fixed !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    left: -100%;
+    width: 80% !important;
+    max-width: 320px !important;
+    height: 100% !important; 
+    min-height: 100svh !important;
+    margin: 0 !important;
+    border-radius: 0 24px 24px 0 !important; 
+    z-index: 1000;
+    transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 10px 0 30px rgba(15, 23, 42, 0.2);
+    display: flex;
+    flex-direction: column;
+    padding: 1.2rem 1rem !important;
+    box-sizing: border-box;
+  }
+
+  .sidebar.open {
+    left: 0 !important;
+  }
+
+  
+  .sidebar .session-list {
+    flex: 1;
+    overflow-y: auto;
+    margin-top: 1rem;
+    padding-right: 0.2rem;
+  }
+
+  .mobile-close-btn {
+    display: block;
+  }
+
+  
+  .sidebar-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    backdrop-filter: blur(5px);
+    z-index: 999;
+  }
+
+  
+  .top-bar {
+    padding: 0.6rem 0.8rem;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .session-label {
+    display: none;
+  }
+
+  .session-badge {
+    font-size: 0.85rem;
+  }
+
+  .glass-select {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.85rem;
+  }
+
+  
+  .main-chat {
+    width: 100%;
+    height: 100%;
+  }
+
+  .chat-box {
+    padding: 0.5rem;
+  }
+
+  .message-bubble {
+    max-width: 88%;
+    font-size: 0.92rem;
+  }
+
+  .input-area {
+    padding: 0.5rem;
+  }
+
+  .send-btn {
+    padding: 0.6rem 1rem;
+    min-width: 60px;
+  }
+}
+
+.app-shell {
+  min-height: 100svh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+
+.app-shell.sky {
+  background: linear-gradient(135deg, #f5fbff 0%, #dfefff 45%, #eef7ff 100%);
+}
+
+.app-shell.midnight {
+  background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+  color: #f8fafc;
+}
+
+
+.lock-screen {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100svh;
+  width: 100%;
+  padding: 1.2rem;
+  box-sizing: border-box;
+}
+
+
+.lock-card {
+  width: 100%;
+  max-width: 420px; 
+  padding: 2.2rem;
+  border-radius: 24px;
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.08);
+  box-sizing: border-box;
+}
+
+.lock-header {
+  text-align: center;
+  margin-bottom: 1.2rem;
+}
+
+.lock-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1d4ed8;
+  margin-top: 0.2rem;
+}
+
+.lock-subtitle {
+  font-size: 0.88rem;
+  color: #64748b;
+  margin-top: 0.2rem;
+}
+
+
+.theme-toggle {
+  display: flex;
+  gap: 0.4rem;
+  background: rgba(255, 255, 255, 0.5);
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid rgba(59, 130, 246, 0.15);
+  margin-bottom: 1rem;
+}
+
+.theme-pill {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 0.5rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #64748b;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.theme-pill.active {
+  background: #ffffff;
+  color: #1d4ed8;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.15);
+  font-weight: 600;
+}
+
+
+.account-input {
+  width: 100%;
+  box-sizing: border-box;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.account-input:focus {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2) !important;
+}
